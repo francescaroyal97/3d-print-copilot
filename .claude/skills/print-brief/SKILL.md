@@ -12,7 +12,7 @@ Goal: no surprises. Before plastic moves, the person knows what it looks like, w
 - `private/software.json`: which apps they have, and where. If the job needs one that's missing, offer the `setup` skill's software step first.
 - `private/about-me.md`: their experience, taste and home. It wins over the defaults here.
 - `LESSONS.md` next to this file (the starter lessons) and `private/LESSONS.md` (theirs).
-- `docs/which-tool.md` before starting a design, `docs/bambu-studio.md` before opening or sending a file, `docs/safety.md` before a first print, `docs/words.md` for plain words.
+- `docs/which-tool.md` before starting a design, `docs/bambu-studio.md` before opening or sending a file, `docs/safety.md` before a first print, `docs/fixing-problems.md` when something goes wrong, `docs/words.md` for plain words.
 
 `tools/` means the folder next to this file. Use the Python in their `.venv` if there is one.
 
@@ -57,7 +57,9 @@ Shape and surface:
 Not proven yet, so say so if you suggest it: a brim gap of 0.2 mm so it peels off small feet more easily, and PETG as the thin layer between a support and a PLA model.
 
 ## 3. Show the full set
-After **every** design change, export the whole assembly as one view-only STL (`<name>_FULL_SET_view_only.stl`), open it for them, and show preview pictures. It's for checking the design, never for printing.
+After **every** design change, export the whole assembly as one view-only STL (`<name>_FULL_SET_view_only.stl`), open it for them, and show preview pictures. It's for checking the design, never for printing. **Close the older preview windows first,** so only the current version is on screen.
+
+Then look for what the pretty pictures hide: run `python3 tools/final_check.py <model_as_printed.stl> --good <the last version that printed well.stl> --pics <folder>` (leave out `--good` the first time). It compares steep undersides and plate contact, and saves plain gray close-ups from 12 sides. **Look at every one:** toes, fingers, supports, underside. Measure support touch points on the model itself, and compare them with the last good print.
 
 ## 4. The brief: show this before sending, every time
 Send two pictures: **finished**, and **on the plate with its supports**. Then:
@@ -89,5 +91,8 @@ Wait for a clear yes, or a change.
 - **If anyone touched the plate during a pause, check that it's straight before resuming.** Compare it with an earlier camera picture.
 - Wrong color isn't always a lost print: check which layer is the first one that shows, then swap the spool (steps in `LESSONS.md`).
 
-## 7. After: two questions, then write it down
+## 7. When something goes wrong
+Pause if it's still printing. Then follow `docs/fixing-problems.md`: say what you see, look up how other people solve it, open the sources, say how sure they are, and change one thing at a time. Do this before redesigning.
+
+## 8. After: two questions, then write it down
 "What bugged you?" and "how did the supports come off?" Put the answer in the print's log **and add a row to `private/LESSONS.md`**. The starter `LESSONS.md` gets replaced by updates, so don't write there.

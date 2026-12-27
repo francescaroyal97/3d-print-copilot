@@ -75,7 +75,7 @@ It asks which side will show, whether you're OK with supports, which colors, and
 
 ## 5. Check and print
 1. Say **"I'm ready to print."** You'll see how long it takes, how much filament it uses, where the supports go and what could go wrong.
-2. It checks the file for the wrong printer, nozzle, plate, color or filament, and for parts that would start in mid-air. If it says **DO NOT SEND YET**, fix that first.
+2. It checks the file for the wrong printer, nozzle, plate, color or filament, and for parts that would start in mid-air. If it says **DO NOT SEND YET**, fix that first. It also looks at close-ups from 12 sides and compares the shape with your last good print.
 3. Nothing is sent without your yes. Watch the first layer.
 4. Afterwards, say how it came out. It adds what you learned to your own list.
 
@@ -89,6 +89,7 @@ It can't promise a good print. It catches the mistakes it knows about.
 Read the [safety page](.claude/skills/print-brief/docs/safety.md) before the first one. New words are in the [word list](.claude/skills/print-brief/docs/words.md).
 
 ## If something goes wrong
+- **A print failed or looks wrong:** tell it what you see and share a photo. It looks up how other people solve that problem, shows you where the advice comes from, and changes one thing at a time. The common ones are in the [problem guide](.claude/skills/print-brief/docs/fixing-problems.md).
 - **It's printing the wrong color, or a part came loose:** pause it, then ask what to do.
 - **The power went out:** don't press Resume. Look at the print first.
 - **`/3d-print-copilot:setup` isn't found:** start a new Claude Code session.

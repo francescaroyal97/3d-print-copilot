@@ -11,6 +11,8 @@ From real prints on a P2S, mostly in PLA. Your own go in `private/LESSONS.md`.
 | Same, close up | The muzzle edge ran into the eyes | Check faces in one plain color: painted previews hide edges |
 | Pocket otter, 3rd | A paw came off its 0.9 mm touch point | A part that starts on a support needs a wide enough touch point. Print a small test of that part first |
 | Pocket otter, 4th | 2.8 mm touch points held both paws. Layer lines showed across the face, and the brim stuck to the feet | Same thin layers over the whole face. Fine lines stop before the touch point |
+| Pocket otter, 5th, before printing | Jagged toes that the color pictures hid. A reshaped paw had fused to its support, and preflight said OK | Look at plain gray close-ups of every side, and measure the supports again after any shape change |
+| Same | A rebuild quietly went back to an old, smaller touch point | Write a proven size into the design itself, and compare with the last good print before sending |
 | Small panels | Loaded the wrong color, and it ran to layer 13 | Wrong color: pause first, then talk |
 | Same | Lying on its back, the hidden layers print first | A color swap before the first visible layer can still save it |
 | Two-color panels | Studio picked red for white although the colors matched | Studio matches the filament name first, color last. Check every slot in the Send window |

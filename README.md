@@ -9,14 +9,20 @@ It gets to know your printer first, asks the right questions, checks the file be
 **On this page:** [What you need](#1-what-you-need) · [Install](#2-install-it) · [Setup](#3-answer-the-setup-questions) · [Make something](#4-make-something) · [Print](#5-check-and-print) · [First prints](#your-first-prints) · [Problems](#if-something-goes-wrong)
 
 ## 1. What you need
-| | For |
+**Get these yourself:**
+- A Bambu Lab printer. Other brands would need changes.
+- [Claude Code](https://code.claude.com/docs), with a paid Claude plan or API credits.
+- [Python 3](https://www.python.org/downloads/). Many computers already have it.
+
+**Setup helps you get the rest.** It checks what you have, explains what each app is for, and offers to install what's missing, one at a time. They're all free:
+
+| App | For |
 |---|---|
-| A Bambu Lab printer | Other brands would need changes |
-| [Claude Code](https://code.claude.com/docs) | Everything. It needs a paid Claude plan or API credits |
 | [Bambu Studio](https://bambulab.com/en/download/studio) | Getting designs ready and sending them |
-| [Python 3](https://www.python.org/downloads/) | The file checks |
 | [OpenSCAD](https://openscad.org/downloads.html) | Designing boxes, stands and clips |
 | [Blender](https://www.blender.org/download/) (optional) | Animals, faces and soft shapes |
+
+Not sure which to use? See [which tool for which design](.claude/skills/print-brief/docs/which-tool.md). It also covers Claude 3D Builds, and other kits that do some things better than this one.
 
 I've only tested it on a Mac, with a Bambu Lab P2S and an AMS (the box that switches between spools). It should work with other Bambu printers, with or without an AMS. Windows is untested.
 
@@ -34,7 +40,7 @@ Make a new folder for your prints, start a new Claude Code session in it, and ty
 ```
 /3d-print-copilot:setup
 ```
-It asks one question at a time, and "I don't know" is fine:
+First it gets your software ready and tests that it works. Then it asks one question at a time, and "I don't know" is fine:
 - Which printer, nozzle and plate do you have?
 - Do you have an AMS, and what's loaded?
 - How much have you printed?

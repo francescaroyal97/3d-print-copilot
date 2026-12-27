@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
 """Make a folder ready for 3D Print Copilot. It never overwrites a file that's already there.
 
-python3 setup.py [folder]                  make the folder and look for the apps
+python3 setup.py [folder]                  make the folder, look for the apps and say how to get the missing ones
+python3 setup.py [folder] --test           also make a tiny cube with OpenSCAD and Blender, to prove they work
 python3 setup.py [folder] --install        also put numpy and pillow in <folder>/.venv
 python3 setup.py [folder] --printer "A1 mini" [--nozzle 0.4] [--plate "Textured PEI Plate"]
                                            check the printer's name and save it with its build size
 """
 import argparse
+import glob
 import json
 import os
 import shutil
 import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -42,14 +45,67 @@ def ignore_private(home):
             f.write(('\n' if text and not text.endswith('\n') else '') + '\n'.join(missing) + '\n')
 
 
+PROGRAMS = os.environ.get('ProgramFiles', r'C:\Program Files')
+# name, what it's for, command, usual places, Homebrew (Mac), winget (Windows), download page
+APPS = (
+    ('Bambu Studio', 'gets designs ready and sends them to the printer', 'bambu-studio',
+     ['/Applications/BambuStudio.app/Contents/MacOS/BambuStudio', PROGRAMS + r'\Bambu Studio\bambu-studio.exe'],
+     'brew install --cask bambu-studio', 'winget install --id Bambulab.Bambustudio -e', 'https://bambulab.com/en/download/studio'),
+    ('OpenSCAD', 'boxes, stands, clips and anything that has to fit', 'openscad',
+     ['/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD', PROGRAMS + r'\OpenSCAD\openscad.com', PROGRAMS + r'\OpenSCAD\openscad.exe'],
+     'brew install --cask openscad@snapshot', 'winget install --id OpenSCAD.OpenSCAD -e', 'https://openscad.org/downloads.html'),
+    ('Blender', 'animals, faces and soft shapes (optional)', 'blender',
+     ['/Applications/Blender.app/Contents/MacOS/Blender'] + sorted(glob.glob(PROGRAMS + r'\Blender Foundation\Blender *\blender.exe'), reverse=True),
+     'brew install --cask blender', 'winget install --id BlenderFoundation.Blender -e', 'https://www.blender.org/download/'),
+)
+
+
 def find_app(command, places):
-    return shutil.which(command) or next((p for p in places if os.path.exists(p)), None)
+    return next((p for p in places if os.path.exists(p)), None) or shutil.which(command)
+
+
+def makes_a_cube(name, app):
+    """Ask the app for a small cube and see if a file comes out."""
+    with tempfile.TemporaryDirectory() as folder:
+        stl = os.path.join(folder, 'cube.stl')
+        if name == 'OpenSCAD':
+            scad = os.path.join(folder, 'cube.scad')
+            with open(scad, 'w') as f:
+                f.write('cube(20);')
+            command = [app, '-o', stl, scad]
+        else:
+            command = [app, '--background', '--factory-startup', '--python-expr', f'import bpy; bpy.ops.wm.stl_export(filepath={stl!r})']
+        try:
+            subprocess.run(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
+        except (OSError, subprocess.TimeoutExpired):
+            return False
+        return os.path.exists(stl) and os.path.getsize(stl) > 0
+
+
+def check_apps(home, test):
+    """Say which apps are here and how to get the rest, and save where they are for later."""
+    found = {}
+    installer = 'brew' if sys.platform == 'darwin' else 'winget' if os.name == 'nt' else None
+    for name, purpose, command, places, brew, winget, page in APPS:
+        app = find_app(command, places)
+        if not app:
+            print(f'  {name:13} MISSING: {purpose}')
+            if installer and shutil.which(installer):
+                print(f'{"":16}get it:  {brew if installer == "brew" else winget}')
+            print(f'{"":16}or from: {page}')
+            continue
+        found[name] = app
+        works = ''
+        if test and name != 'Bambu Studio':
+            works = ' (tested, works)' if makes_a_cube(name, app) else ' (found, but the test cube failed: open the app once, then test again)'
+        print(f'  {name:13} {app}{works}')
+    with open(os.path.join(home, 'private', 'software.json'), 'w', encoding='utf-8') as f:
+        json.dump(found, f, indent=2)
 
 
 def profiles_folder():
-    windows = os.environ.get('ProgramFiles', r'C:\Program Files')
     for place in (os.environ.get('BAMBU_PROFILES', ''), '/Applications/BambuStudio.app/Contents/Resources/profiles/BBL',
-                  os.path.join(windows, 'Bambu Studio', 'resources', 'profiles', 'BBL')):
+                  os.path.join(PROGRAMS, 'Bambu Studio', 'resources', 'profiles', 'BBL')):
         if place and os.path.isdir(os.path.join(place, 'machine')):
             return os.path.join(place, 'machine')
     return None
@@ -90,6 +146,7 @@ def main():
     ask = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ask.add_argument('folder', nargs='?', default='.')
     ask.add_argument('--install', action='store_true')
+    ask.add_argument('--test', action='store_true')
     ask.add_argument('--printer')
     ask.add_argument('--nozzle', default='0.4')
     ask.add_argument('--plate')
@@ -111,15 +168,9 @@ def main():
         python = sys.executable
     ready = subprocess.call([python, '-c', 'import numpy, PIL'], stderr=subprocess.DEVNULL) == 0
 
-    windows = os.environ.get('ProgramFiles', r'C:\Program Files')
     print('\nCheck:')
     print('  file checks  ', 'ready, run them with ' + python if ready else 'numpy or pillow is missing: run this again with --install')
-    for label, app in (
-        ('Bambu Studio', find_app('bambu-studio', ['/Applications/BambuStudio.app', windows + r'\Bambu Studio\bambu-studio.exe'])),
-        ('OpenSCAD', find_app('openscad', ['/Applications/OpenSCAD.app', windows + r'\OpenSCAD\openscad.exe'])),
-        ('Blender', find_app('blender', ['/Applications/Blender.app'])),
-    ):
-        print(f'  {label:13}', app or 'not found' + (' (optional)' if label == 'Blender' else ''))
+    check_apps(home, args.test)
     print('\nNext: the intake questions. In Claude Code, say "help me set up".')
 
 

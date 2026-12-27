@@ -2,11 +2,11 @@
 
 A setup that helps you start 3D printing from scratch, with Claude Code and a Bambu Lab printer. I learned all of this myself, so you don't have to.
 
-It gets to know your printer first, asks the right questions, checks the file before it goes to the printer, and remembers what past prints taught you. It's the setup I use for my own prints.
+It helps you get the right software, pick the right design tool and set up your printer. Then it asks the right questions, checks the file before it goes to the printer, and remembers what past prints taught you. It's the setup I use for my own prints.
 
 ![How it works: install it, answer the setup questions, say what you want to make, check the file, then print and learn](assets/how-it-works.png)
 
-**On this page:** [What you need](#1-what-you-need) · [Install](#2-install-it) · [Setup](#3-answer-the-setup-questions) · [Make something](#4-make-something) · [Print](#5-check-and-print) · [First prints](#your-first-prints) · [Problems](#if-something-goes-wrong)
+**On this page:** [What you need](#1-what-you-need) · [Which design tool](#which-design-tool-should-i-use) · [Install](#2-install-it) · [Setup](#3-answer-the-setup-questions) · [Make something](#4-make-something) · [Print](#5-check-and-print) · [First prints](#your-first-prints) · [Problems](#if-something-goes-wrong)
 
 ## 1. What you need
 **Get these yourself:**
@@ -22,9 +22,23 @@ It gets to know your printer first, asks the right questions, checks the file be
 | [OpenSCAD](https://openscad.org/downloads.html) | Designing boxes, stands and clips |
 | [Blender](https://www.blender.org/download/) (optional) | Animals, faces and soft shapes |
 
-Not sure which to use? See [which tool for which design](.claude/skills/print-brief/docs/which-tool.md). It also covers Claude 3D Builds, and other kits that do some things better than this one.
-
 I've only tested it on a Mac, with a Bambu Lab P2S and an AMS (the box that switches between spools). It should work with other Bambu printers, with or without an AMS. Windows is untested.
+
+### Which design tool should I use?
+You don't have to know. Tell it what you want to make and it suggests one. This is how it chooses:
+
+| You want | Start with | Why |
+|---|---|---|
+| Something common, like a hook or a planter | [MakerWorld](https://makerworld.com) | Someone has probably made it already |
+| To try an idea fast, with nothing to install | [Claude 3D Builds](https://support.claude.com/en/articles/19151300-get-started-with-claude-3d-builds) | You describe it in a Claude chat and download the file. In beta on Pro, Max and Ultra plans |
+| Something that has to fit, like a box, stand or clip | OpenSCAD | Every size is a number you can change |
+| An animal, a face or a soft shape | Blender | It's made for curves |
+
+**Claude 3D Builds and this kit work together.** Design it there, open the file in Bambu Studio, then check it here for your printer and spools before you print.
+
+**Other kits may suit you better for some jobs.** I haven't tested these:
+- A figurine from a photo or description: [Bambu Studio AI](https://github.com/heyixuan2/bambu-studio-ai) or [Print Studio](https://github.com/KvashaIhor/print-studio)
+- Working out why a print failed: [3d-printing-skills](https://github.com/himanshusaleria/3d-printing-skills)
 
 ## 2. Install it
 Open Claude Code and type these one at a time:
@@ -40,7 +54,9 @@ Make a new folder for your prints, start a new Claude Code session in it, and ty
 ```
 /3d-print-copilot:setup
 ```
-First it gets your software ready and tests that it works. Then it asks one question at a time, and "I don't know" is fine:
+**First, your software.** It shows what you have and what's missing, offers to install each app, and tests that OpenSCAD and Blender work. Nothing is installed without your yes.
+
+**Then your printer and you.** One question at a time, and "I don't know" is fine:
 - Which printer, nozzle and plate do you have?
 - Do you have an AMS, and what's loaded?
 - How much have you printed?

@@ -1,0 +1,15 @@
+name: I have an idea
+description: Something you wish it did, or did differently.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like it to do?
+      description: This page is public, so please leave out anything private.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What were you making when you thought of it?

@@ -6,7 +6,7 @@ It helps you get the right software, pick the right design tool and set up your 
 
 ![How it works: install it, answer the setup questions, say what you want to make, check the file, then print and learn](assets/how-it-works.png)
 
-**On this page:** [What you need](#1-what-you-need) · [Which design tool](#which-design-tool-should-i-use) · [Install](#2-install-it) · [Setup](#3-answer-the-setup-questions) · [Make something](#4-make-something) · [Print](#5-check-and-print) · [First prints](#your-first-prints) · [Problems](#if-something-goes-wrong)
+**On this page:** [What you need](#1-what-you-need) · [Which design tool](#which-design-tool-should-i-use) · [Install](#2-install-it) · [Setup](#3-answer-the-setup-questions) · [Make something](#4-make-something) · [Print](#5-check-and-print) · [First prints](#your-first-prints) · [Problems](#if-something-goes-wrong) · [Feedback](#tell-me-how-it-went)
 
 ## 1. What you need
 **Get these yourself:**
@@ -93,7 +93,12 @@ Read the [safety page](.claude/skills/print-brief/docs/safety.md) before the fir
 - **The power went out:** don't press Resume. Look at the print first.
 - **`/3d-print-copilot:setup` isn't found:** start a new Claude Code session.
 - **The file check won't run:** say "help me set up the file checks". It needs two small Python add-ons.
-- **Something else:** [open an issue](https://github.com/francescaroyal97/3d-print-copilot/issues) and tell me your printer and what happened.
+- **Something else:** [tell me what happened](https://github.com/francescaroyal97/3d-print-copilot/issues/new/choose).
+
+## Tell me how it went
+Stuck, confused, or have an idea? **[Send me feedback here](https://github.com/francescaroyal97/3d-print-copilot/issues/new/choose).** Pick a short form and say it in your own words. "I didn't understand step 3" is useful.
+
+You need a free GitHub account, and what you write is public. Leave out names, addresses and anything from your `private/` folder.
 
 ## What stays private
 `private/` and `prints/` stay on your computer. If your folder uses git, they're left out of it, so back them up yourself.

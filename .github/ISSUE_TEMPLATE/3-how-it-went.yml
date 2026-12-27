@@ -1,0 +1,20 @@
+name: Tell me how it went
+description: You tried it. What worked, and what didn't?
+title: "How it went: "
+body:
+  - type: textarea
+    id: made
+    attributes:
+      label: What did you make, and how did it come out?
+      description: Photos are welcome. This page is public, so please leave out anything private.
+    validations:
+      required: true
+  - type: textarea
+    id: confusing
+    attributes:
+      label: Was anything confusing or missing?
+  - type: input
+    id: printer
+    attributes:
+      label: Your printer
+      placeholder: Bambu Lab P2S, with an AMS

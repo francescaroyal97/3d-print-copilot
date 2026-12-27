@@ -1,0 +1,45 @@
+name: Something isn't working
+description: Setup got stuck, a check was wrong, or the instructions were confusing.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for telling me. You don't need to know the technical words, just say what happened.
+
+        **This page is public.** Please leave out names, addresses, printer serial numbers and anything from your `private/` folder.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it go wrong?
+      options:
+        - Installing it
+        - Getting the software (Bambu Studio, OpenSCAD, Blender)
+        - The setup questions
+        - Designing something
+        - Checking the file before printing
+        - Sending it or printing it
+        - The instructions were confusing
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What were you trying to do, and what happened instead? Paste any error message, or drag in a screenshot.
+    validations:
+      required: true
+  - type: input
+    id: printer
+    attributes:
+      label: Your printer
+      placeholder: Bambu Lab A1 mini, with an AMS
+  - type: dropdown
+    id: computer
+    attributes:
+      label: Your computer
+      options:
+        - Mac
+        - Windows
+        - Linux

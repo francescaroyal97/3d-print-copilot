@@ -1,0 +1,8 @@
+{
+  "name": "print-harness",
+  "description": "Helps you design, check and send 3D prints with Claude Code. Asks about supports, colors and time first, checks the sliced file, and keeps a list of lessons.",
+  "author": { "name": "Francesca Royal", "url": "https://francescaroyal.com" },
+  "license": "MIT",
+  "keywords": ["3d-printing", "bambu-lab", "openscad", "blender"],
+  "skills": "./.claude/skills"
+}

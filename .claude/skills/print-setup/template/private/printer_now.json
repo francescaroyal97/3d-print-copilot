@@ -1,0 +1,9 @@
+{
+  "_about": "What is in the printer right now. 'printer' is the name Bambu Studio shows, like P2S, P1S, A1 or A1 mini. 'type' is the filament name on the slot's label. No AMS? Keep only slot 1. 'keep_clear' lists spots on the plate to avoid, like {\"what\": \"scratch\", \"x\": [10, 20], \"y\": [10, 20], \"below_z\": 2}.",
+  "printer": "CHANGE ME",
+  "slots": {
+    "1": {"name": "Black PLA", "color": "#161616", "type": "Generic PLA"},
+    "2": {"name": "White PLA", "color": "#FFFFFF", "type": "Generic PLA"}
+  },
+  "keep_clear": []
+}

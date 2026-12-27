@@ -1,0 +1,13 @@
+{
+  "name": "print-harness",
+  "description": "A 3D printing helper for Claude Code.",
+  "owner": { "name": "Francesca Royal", "url": "https://francescaroyal.com" },
+  "plugins": [
+    {
+      "name": "print-harness",
+      "source": "./",
+      "description": "Design, check and send 3D prints with Claude Code.",
+      "category": "productivity"
+    }
+  ]
+}

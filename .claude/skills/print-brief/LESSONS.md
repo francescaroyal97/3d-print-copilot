@@ -1,0 +1,26 @@
+# Starter lessons
+
+From real prints on a P2S, mostly in PLA. Your own go in `private/LESSONS.md`.
+
+| Print | What happened | Rule |
+|---|---|---|
+| Sleeping cat figure | Top looked stepped, underside squiggly, bits of support stuck to the plate | 0.08 mm layers where a surface is nearly level. A flat seat where it lies. Real feet on the plate instead of supports |
+| Same | Bambu Studio silently dropped the custom settings | After slicing from the command line, run `keep_settings.py`, then compare Studio's time with the brief |
+| Pocket otter, 1st | A thin post under a paw snapped, and the paw printed into the air | No lone thin posts. Look at the camera when the print reaches the first supported part |
+| Pocket otter, 2nd | Success, but the supports scarred the belly | Fewest touch points, on the hidden side |
+| Same, close up | The muzzle edge ran into the eyes | Check faces in one plain color: painted previews hide edges |
+| Pocket otter, 3rd | A paw came off its 0.9 mm touch point | A part that starts on a support needs a wide enough touch point. Print a small test of that part first |
+| Pocket otter, 4th | 2.8 mm touch points held both paws. Layer lines showed across the face, and the brim stuck to the feet | Same thin layers over the whole face. Fine lines stop before the touch point |
+| Small panels | Loaded the wrong color, and it ran to layer 13 | Wrong color: pause first, then talk |
+| Same | Lying on its back, the hidden layers print first | A color swap before the first visible layer can still save it |
+| Two-color panels | Studio picked red for white although the colors matched | Studio matches the filament name first, color last. Check every slot in the Send window |
+| Big overnight plate | A power blip froze it at 10 %. Studio still said "Printing". Resume pushed plastic out in one spot | After a power blip, never press Resume first. Look at the printer. If the printer says "step loss", start over |
+| Ribbed bowl | The plate slipped while the print was paused | Compare the camera with an earlier picture before resuming |
+| Same | A small screw hole underneath was a surprise | Say what the underside looks like before sending |
+
+## Changing color in the middle of a print
+1. Pause, unload, and put the new spool in the **same slot**. PLA for PLA only.
+2. The label can't be changed while it's paused, and Load may be greyed out. Both are fine.
+3. With the person's OK, press Resume. The printer loads the new spool and flushes the old color.
+4. Watch the first new lines on the camera.
+5. When the print is done, fix the slot label and `private/printer_now.json`.

@@ -1,0 +1,21 @@
+# personal
+private/
+prints/*
+!prints/.gitkeep
+!.claude/skills/print-setup/template/private/
+
+# exports, photos and leftovers
+*.3mf
+*.stl
+*.step
+*.gcode
+*.blend
+*.blend1
+*.heic
+*.HEIC
+/*.jpg
+/*.png
+.DS_Store
+.venv/
+__pycache__/
+.claude/settings.local.json

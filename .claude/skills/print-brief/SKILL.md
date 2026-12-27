@@ -7,8 +7,9 @@ description: A before-you-print conversation. Use before designing any new 3D pr
 
 Goal: no surprises. Before plastic moves, the person knows what it looks like, whether it has supports, how they come off, how long it takes and why.
 
-**First, find their folder** (the one with `private/`). No `private/printer_now.json`? Use the `print-setup` skill first. Then read:
-- `private/about-me.md`: their printer, taste and experience. It wins over the defaults here.
+**First, find their folder** (the one with `private/`). If there's no `private/printer_now.json`, or its printer still says CHANGE ME, **stop and run the `setup` skill.** Don't assume a printer, plate, spool or AMS. Then read:
+- `private/printer_now.json`: their printer, nozzle, plate, build size and spools. Keep parts about 10 mm smaller than the build size.
+- `private/about-me.md`: their experience, taste and home. It wins over the defaults here.
 - `LESSONS.md` next to this file (the starter lessons) and `private/LESSONS.md` (theirs).
 - `docs/which-tool.md` before starting a design, `docs/bambu-studio.md` before opening or sending a file, `docs/safety.md` before a first print, `docs/words.md` for plain words.
 

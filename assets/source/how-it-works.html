@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><title>How 3D Print Copilot works</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Silkscreen&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:100vw;height:100vh;background:#080A2A;color:#F4EEFF;font-family:'Space Grotesk';padding:28px}
+.o{height:100%;border:2px solid #FFB08A;padding:8px}.f{height:100%;border:3px solid #8B35FF;padding:40px 60px 36px;display:flex;flex-direction:column;position:relative}
+.tab{font:26px Silkscreen;color:#FFB08A}
+h1{font-size:72px;line-height:1.05;letter-spacing:-1.5px;color:#FFE45C;margin:8px 0 26px}
+.r{flex:1;position:relative;--g:14px}body.tall .r{--g:18px}
+ol{height:100%;list-style:none;padding:0;display:flex;flex-direction:column;gap:14px;margin-right:150px}
+li{flex:1;display:flex;align-items:center;gap:30px;background:#111044;border:2px solid #4B1B78;padding:0 28px}
+li svg{width:72px;height:72px;flex:none}
+b{font-size:42px;width:410px;flex:none;letter-spacing:-.5px}span{font-size:33px;line-height:1.2;color:#D9CFFF}
+.loop{position:absolute;right:0;top:calc(50% - 2px);bottom:calc((100% - 4*var(--g))/10 - 2px);width:120px;border:4px solid #38D9FF;border-left:0}
+.loop i{position:absolute;left:-2px;top:-15px;border:13px solid transparent;border-right:20px solid #38D9FF;border-left:0}
+.loop em{position:absolute;right:-4px;top:50%;transform:translateY(-50%);background:#080A2A;font:26px/1.1 Silkscreen;color:#38D9FF;padding:12px 0;width:104px;text-align:center;margin-right:-46px}
+body.tall .f{padding:46px 44px 40px}body.tall h1{font-size:73px;margin:14px 0 30px}body.tall .tab{font-size:36px}
+body.tall ol{margin-right:96px;gap:18px}body.tall li{gap:26px;padding:0 24px}body.tall li div{display:block}body.tall b{display:block;width:auto;font-size:50px;margin-bottom:6px}body.tall span{font-size:37px;white-space:nowrap;line-height:1.12}
+body.tall li svg{width:88px;height:88px}body.tall .loop{right:0;width:74px}body.tall .loop em{writing-mode:vertical-rl;font-size:36px;width:auto;margin-right:-22px;padding:14px 0}
+li div{display:flex;align-items:center;gap:20px}
+</style>
+<div class="o"><div class="f"><div class="tab">3D PRINT COPILOT / FOR BAMBU LAB</div><h1>From idea to finished print</h1><div class="r"><ol></ol><div class="loop"><i></i><em>NEXT PRINT</em></div></div></div></div>
+<script>
+const P={y:'#FFE45C',p:'#FFB08A',v:'#8B35FF',c:'#38D9FF',w:'#F4EEFF',n:'#080A2A',b:'#9A5B3C',k:'#FF3DBE'};
+const I=[
+["............",".....cc.....",".....cc.....",".....cc.....","..c..cc..c..","..cc.cc.cc..","...cccccc...","....cccc....",".....cc.....","ww........ww","wwwwwwwwwwww","wwwwwwwwwwww"],
+["....pppp....",".wwwppppwww.",".wwwwwwwwww.",".wyywvvvvww.",".wyywwwwwww.",".wwwwwwwwww.",".wyywvvvvww.",".wyywwwwwww.",".wwwwwwwwww.",".wyywvvvvww.",".wyywwwwwww.",".wwwwwwwwww."],
+["....yyyy....","...yyyyyy...","..yywwyyyy..","..ywyyyyyy..","..yyyyyyyy..","..yyyyyyyy..","...yyyyyy...","....yyyy....","....pppp....","....vvvv....","....pppp....",".....vv....."],
+[".cccccccccc.",".cccccccccc.",".cccccccwwc.",".ccccccwwwc.",".cwwccwwwcc.",".cwwwwwwccc.",".ccwwwwcccc.","..ccwwcccc..","..cccccccc..","...cccccc...","....cccc....",".....cc....."],
+["vvvvvvvvvvvv","v..........v","v...wwww...v","v....ww....v","v....pp....v","v..........v","v...b..b...v","v...bbbb...v","v..bnbbnb..v","v...bppb...v","vwwwwwwwwwwv","vvvvvvvvvvvv"]];
+const T=[["Install it","Two short lines in Claude Code"],["Tell it about you","Your printer, spools and experience"],["Say what to make","It asks about size and supports"],["Check the file","Spots wrong colors and loose parts"],["Print and learn","Each print teaches the next one"]];
+document.querySelector('ol').innerHTML=T.map((t,i)=>`<li><svg viewBox="0 0 12 12" shape-rendering="crispEdges">${I[i].flatMap((r,y)=>[...r].map((k,x)=>P[k]?`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${P[k]}"/>`:'')).join('')}</svg><div><b>${t[0]}</b><span>${t[1]}</span></div></li>`).join('');
+if(innerHeight>innerWidth)document.body.className='tall';
+</script>

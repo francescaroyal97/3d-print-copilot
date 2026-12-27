@@ -13,4 +13,4 @@
 | Walls | How many lines thick the outside is |
 | AMS | Bambu's box that holds several spools and switches between them |
 | PLA, PETG | Kinds of plastic. PLA is the easy one. PETG handles more heat |
-| Preflight | The check this harness runs on a sliced file before you send it |
+| Preflight | The check 3D Print Copilot runs on a sliced file before you send it |

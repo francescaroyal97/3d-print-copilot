@@ -1,12 +1,15 @@
 {
-  "name": "print-harness",
-  "description": "A 3D printing helper for Claude Code.",
-  "owner": { "name": "Francesca Royal", "url": "https://francescaroyal.com" },
+  "name": "3d-print-copilot",
+  "description": "A 3D printing helper for Claude Code, for Bambu Lab printers.",
+  "owner": {
+    "name": "Francesca Royal",
+    "url": "https://francescaroyal.com"
+  },
   "plugins": [
     {
-      "name": "print-harness",
+      "name": "3d-print-copilot",
       "source": "./",
-      "description": "Design, check and send 3D prints with Claude Code.",
+      "description": "Design, check and send 3D prints with Claude Code. For Bambu Lab printers.",
       "category": "productivity"
     }
   ]

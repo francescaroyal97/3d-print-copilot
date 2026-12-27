@@ -1,8 +1,17 @@
 {
-  "name": "print-harness",
-  "description": "Helps you design, check and send 3D prints with Claude Code. Asks about supports, colors and time first, checks the sliced file, and keeps a list of lessons.",
-  "author": { "name": "Francesca Royal", "url": "https://francescaroyal.com" },
+  "name": "3d-print-copilot",
+  "description": "For Bambu Lab printers. Helps you design, check and send 3D prints with Claude Code. Learns your printer first, asks about supports, colors and time, checks the sliced file, and keeps a list of lessons.",
+  "author": {
+    "name": "Francesca Royal",
+    "url": "https://francescaroyal.com"
+  },
   "license": "MIT",
-  "keywords": ["3d-printing", "bambu-lab", "openscad", "blender"],
-  "skills": "./.claude/skills"
+  "keywords": [
+    "3d-printing",
+    "bambu-lab",
+    "openscad",
+    "blender"
+  ],
+  "skills": "./.claude/skills",
+  "displayName": "3D Print Copilot"
 }

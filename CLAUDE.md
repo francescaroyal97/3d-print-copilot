@@ -1,6 +1,6 @@
-# 3D print harness
+# 3D Print Copilot
 
-Before designing or printing anything, use the `print-brief` skill in `.claude/skills/`. It holds the rules, the steps and the lessons. If `private/` doesn't exist yet, use `print-setup` first.
+Before designing or printing anything, use the `print-brief` skill in `.claude/skills/`. It holds the rules, the steps and the lessons. If `private/` doesn't exist yet, use `setup` first.
 
 `private/about-me.md` wins over the defaults in the skill.
 

@@ -19,7 +19,7 @@ try:
     import numpy as np
     from PIL import Image, ImageDraw, ImageFilter
 except ImportError:
-    sys.exit('numpy or pillow is missing. Run the print-setup script with --install, then use the .venv Python.')
+    sys.exit('numpy or pillow is missing. Run the setup script with --install, then use the .venv Python.')
 
 SAME_COLOR = 20     # color distance: under this, two colors look like the same spool (white and beige are about 28 apart)
 PIXELS = 5          # per mm, for the mid-air check
@@ -38,7 +38,7 @@ def find_printer_file():
             if os.path.dirname(folder) == folder:
                 break
             folder = os.path.dirname(folder)
-    sys.exit('No private/printer_now.json found. Use the print-setup skill first, or run this from your prints folder.')
+    sys.exit('No private/printer_now.json found. Use the setup skill first, or run this from your prints folder.')
 
 
 def load_printer():
@@ -48,7 +48,7 @@ def load_printer():
     except ValueError as e:
         sys.exit(f'{path} has a typo in it: {e}')
     if now.get('printer', 'CHANGE ME') == 'CHANGE ME':
-        sys.exit(f'Set "printer" in {path} to the name Bambu Studio shows, like P2S, P1S, A1 or A1 mini.')
+        sys.exit('I don\'t know your printer yet. In Claude Code, say "help me set up" first.')
     if not now.get('slots'):
         sys.exit(f'Add at least slot 1 to {path}.')
     for number, slot in now['slots'].items():
@@ -199,6 +199,12 @@ def check(path, want):
     model, mine = (n.replace('Bambu Lab', '').strip().lower() for n in (settings.get('printer_model', ''), now['printer']))
     if model != mine:
         stop.append(f"sliced for {settings.get('printer_model') or 'an unknown printer'}, but your printer is {now['printer']}")
+
+    nozzle, plate_name = (settings.get('nozzle_diameter') or [''])[0], settings.get('curr_bed_type', '')
+    if now.get('nozzle') and nozzle and float(nozzle) != float(now['nozzle']):
+        stop.append(f"sliced for a {nozzle} mm nozzle, but yours is {now['nozzle']} mm")
+    if now.get('plate') and plate_name and plate_name != now['plate']:
+        stop.append(f"sliced for the {plate_name}, but yours is the {now['plate']}")
 
     # colors and slots
     filaments, slots = read_filaments(info), now['slots']

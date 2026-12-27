@@ -2,7 +2,7 @@
 private/
 prints/*
 !prints/.gitkeep
-!.claude/skills/print-setup/template/private/
+!.claude/skills/setup/template/private/
 
 # exports, photos and leftovers
 *.3mf

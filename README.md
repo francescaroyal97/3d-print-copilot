@@ -1,8 +1,10 @@
-# Print harness
+# 3D Print Copilot
 
-This is how I design and print things with Claude Code. It asks the right questions first, checks the file before it goes to the printer, and remembers what past prints taught me.
+A helper for designing and printing things with Claude Code, for Bambu Lab printers. It gets to know your printer first, asks the right questions, checks the file before it goes to the printer, and remembers what past prints taught you.
 
 It's made for beginners. I am one too.
+
+![How it works: install it, answer the setup questions, say what you want to make, check the file, then print and learn](assets/how-it-works.png)
 
 ## What it does
 - Asks which side shows, whether you're OK with supports, which colors, and how long you have.
@@ -24,22 +26,24 @@ I've only tested it on a Mac, with a Bambu Lab P2S and an AMS (the box that swit
 ## Install it (easiest)
 In Claude Code, type these one at a time:
 ```
-/plugin marketplace add francescaroyal97/print-harness
+/plugin marketplace add francescaroyal97/3d-print-copilot
 ```
 ```
-/plugin install print-harness@print-harness
+/plugin install 3d-print-copilot@3d-print-copilot
 ```
 Start a new session in the folder where you want to keep your prints, then type:
 ```
-/print-harness:print-setup
+/3d-print-copilot:setup
 ```
-It asks about your printer one question at a time and makes your private folder. After that, just say what you want to make.
+That's the intake. It asks about your printer, nozzle, plate and spools, how much you've printed, and what you want to make. It won't check a print until it knows your printer. After that, just say what you want to make.
+
+Got a new printer or spool later? Run setup again.
 
 ## Or copy the folder
 ```bash
-git clone https://github.com/francescaroyal97/print-harness
-cd print-harness
-python3 .claude/skills/print-setup/setup.py .
+git clone https://github.com/francescaroyal97/3d-print-copilot
+cd 3d-print-copilot
+python3 .claude/skills/setup/setup.py .
 ```
 On Windows, use `py` instead of `python3`. Then open the folder in Claude Code and say "help me set up". Copy it once: every print gets its own folder inside `prints/`.
 
@@ -55,3 +59,5 @@ Read the [safety page](.claude/skills/print-brief/docs/safety.md) before the fir
 
 ## License
 MIT: use it, change it, share it. Models you download from other people keep their own licenses.
+
+This is a personal project. It isn't made by or connected to Bambu Lab, Anthropic, GitHub or Microsoft.

@@ -1,5 +1,6 @@
 name: Tell me how it went
 description: You tried it. What worked, and what didn't?
+assignees: [francescaroyal97]
 title: "How it went: "
 body:
   - type: textarea

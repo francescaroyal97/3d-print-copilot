@@ -1,5 +1,6 @@
 name: I have an idea
 description: Something you wish it did, or did differently.
+assignees: [francescaroyal97]
 labels: [enhancement]
 body:
   - type: textarea

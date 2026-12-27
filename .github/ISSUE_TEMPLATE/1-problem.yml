@@ -1,5 +1,6 @@
 name: Something isn't working
 description: Setup got stuck, a check was wrong, or the instructions were confusing.
+assignees: [francescaroyal97]
 labels: [bug]
 body:
   - type: markdown

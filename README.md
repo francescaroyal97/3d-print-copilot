@@ -1,8 +1,8 @@
 # 3D Print Copilot
 
-A helper for designing and printing things with Claude Code, for Bambu Lab printers. It gets to know your printer first, asks the right questions, checks the file before it goes to the printer, and remembers what past prints taught you.
+A setup that helps you start 3D printing from scratch, with Claude Code and a Bambu Lab printer. I learned all of this myself, so you don't have to.
 
-It's made for beginners. I am one too.
+It gets to know your printer first, asks the right questions, checks the file before it goes to the printer, and remembers what past prints taught you. It's the setup I use for my own prints.
 
 ![How it works: install it, answer the setup questions, say what you want to make, check the file, then print and learn](assets/how-it-works.png)
 

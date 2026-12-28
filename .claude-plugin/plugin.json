@@ -1,6 +1,6 @@
 {
   "name": "3d-print-copilot",
-  "description": "For Bambu Lab printers. Helps you design, check and send 3D prints with Claude Code. Learns your printer first, asks about supports, colors and time, checks the sliced file, and keeps a list of lessons.",
+  "description": "For Bambu Lab printers. Gets you set up for 3D printing with Claude Code: the software you need, a design tool that fits your idea, and your printer. Then it helps you design, check and send prints, and remembers what each one taught you.",
   "author": {
     "name": "Francesca Royal",
     "url": "https://francescaroyal.com"

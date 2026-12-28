@@ -2,6 +2,8 @@
 """Make a folder ready for 3D Print Copilot. It never overwrites a file that's already there.
 
 python3 setup.py [folder]                  make the folder, look for the apps and say how to get the missing ones
+python3 setup.py [folder] --design-with openscad,blender
+                                           save the design tools they chose, so only those apps are asked for
 python3 setup.py [folder] --test           also make a tiny cube with OpenSCAD and Blender, to prove they work
 python3 setup.py [folder] --install        also put numpy and pillow in <folder>/.venv
 python3 setup.py [folder] --printer "A1 mini" [--nozzle 0.4] [--plate "Textured PEI Plate"]
@@ -54,10 +56,35 @@ APPS = (
     ('OpenSCAD', 'boxes, stands, clips and anything that has to fit', 'openscad',
      ['/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD', PROGRAMS + r'\OpenSCAD\openscad.com', PROGRAMS + r'\OpenSCAD\openscad.exe'],
      'brew install --cask openscad@snapshot', 'winget install --id OpenSCAD.OpenSCAD -e', 'https://openscad.org/downloads.html'),
-    ('Blender', 'animals, faces and soft shapes (optional)', 'blender',
+    ('Blender', 'animals, faces and soft shapes', 'blender',
      ['/Applications/Blender.app/Contents/MacOS/Blender'] + sorted(glob.glob(PROGRAMS + r'\Blender Foundation\Blender *\blender.exe'), reverse=True),
      'brew install --cask blender', 'winget install --id BlenderFoundation.Blender -e', 'https://www.blender.org/download/'),
 )
+
+
+# the design tools to choose from: what to call it, and the app it needs on this computer
+DESIGN = {'makerworld': ('MakerWorld', None), '3d-builds': ('Claude 3D Builds', None),
+          'openscad': ('OpenSCAD', 'OpenSCAD'), 'blender': ('Blender', 'Blender')}
+
+
+def load(home, name):
+    path = os.path.join(home, 'private', name)
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def save_tools(home, text):
+    chosen = list(dict.fromkeys(t.strip().lower() for t in text.split(',') if t.strip()))
+    wrong = [t for t in chosen if t not in DESIGN]
+    if wrong or not chosen:
+        sys.exit(f"I don't know the design tool {', '.join(wrong) or '(none given)'}. Choose from: {', '.join(DESIGN)}")
+    apps = load(home, 'software.json')
+    apps['design_with'] = chosen
+    with open(os.path.join(home, 'private', 'software.json'), 'w', encoding='utf-8') as f:
+        json.dump(apps, f, indent=2)
+    print('Saved: designing with', ', '.join(DESIGN[t][0] for t in chosen))
 
 
 def find_app(command, places):
@@ -83,12 +110,20 @@ def makes_a_cube(name, app):
 
 
 def check_apps(home, test):
-    """Say which apps are here and how to get the rest, and save where they are for later."""
-    found = {}
+    """Say which apps are here and how to get the rest, and save where they are for later.
+    Returns the apps they need that aren't ready."""
+    chosen = load(home, 'software.json').get('design_with', [])
+    found, not_ready = ({'design_with': chosen} if chosen else {}), []
     installer = 'brew' if sys.platform == 'darwin' else 'winget' if os.name == 'nt' else None
     for name, purpose, command, places, brew, winget, page in APPS:
         app = find_app(command, places)
+        needed = name == 'Bambu Studio' or name in [DESIGN[t][1] for t in chosen]
+        if not app and chosen and not needed:
+            print(f"  {name:13} not here, and you don't need it for what you chose")
+            continue
         if not app:
+            if needed:
+                not_ready.append(name)
             print(f'  {name:13} MISSING: {purpose}')
             if installer and shutil.which(installer):
                 print(f'{"":16}get it:  {brew if installer == "brew" else winget}')
@@ -96,11 +131,38 @@ def check_apps(home, test):
             continue
         found[name] = app
         works = ''
-        if test and name != 'Bambu Studio':
-            works = ' (tested, works)' if makes_a_cube(name, app) else ' (found, but the test cube failed: open the app once, then test again)'
+        if test and name != 'Bambu Studio' and (needed or not chosen):
+            if makes_a_cube(name, app):
+                works = ' (tested, works)'
+            else:
+                works = ' (found, but the test cube failed: open the app once, then test again)'
+                not_ready.append(name)
         print(f'  {name:13} {app}{works}')
     with open(os.path.join(home, 'private', 'software.json'), 'w', encoding='utf-8') as f:
         json.dump(found, f, indent=2)
+    return not_ready
+
+
+def checklist(home, checks_ready, not_ready):
+    """What's done and what's left, in the order to do it."""
+    chosen = load(home, 'software.json').get('design_with', [])
+    printer = load(home, 'printer_now.json').get('printer', 'CHANGE ME')
+    with open(os.path.join(home, 'private', 'about-me.md'), encoding='utf-8') as f:
+        first = next((line.split(':', 1)[1].strip() for line in f if line.startswith('- What I want to make first:')), '')
+    steps = [
+        ('Say what to make first', bool(first)),
+        ('Choose how to design' + (': ' + ', '.join(DESIGN[t][0] for t in chosen) if chosen else ''), bool(chosen)),
+        ('Get the apps' + (', still missing or not working: ' + ', '.join(not_ready) if not_ready else ''), bool(chosen) and not not_ready),
+        ('Turn on the file checks', checks_ready),
+        ('Say which printer it is' + (': ' + printer if printer != 'CHANGE ME' else ''), printer != 'CHANGE ME'),
+    ]
+    print('\nYour setup:')
+    for text, done in steps:
+        print(f"  [{'x' if done else ' '}] {text}")
+    print("  I can't see these, so check them yourself: the printer shows under Device in Bambu Studio,")
+    print('  and private/printer_now.json lists the spools that are really loaded.')
+    left = next((text for text, done in steps if not done), None)
+    print('\nNext: ' + (left + '. In Claude Code, say "help me set up".' if left else 'your first print. In Claude Code, say what you want to make.'))
 
 
 def profiles_folder():
@@ -147,6 +209,7 @@ def main():
     ask.add_argument('folder', nargs='?', default='.')
     ask.add_argument('--install', action='store_true')
     ask.add_argument('--test', action='store_true')
+    ask.add_argument('--design-with')
     ask.add_argument('--printer')
     ask.add_argument('--nozzle', default='0.4')
     ask.add_argument('--plate')
@@ -156,6 +219,8 @@ def main():
     print('Setting up', home)
     copy_missing(os.path.join(HERE, 'template'), home)
     ignore_private(home)
+    if args.design_with is not None:
+        save_tools(home, args.design_with)
     if args.printer:
         return save_printer(home, args.printer, args.nozzle, args.plate)
 
@@ -170,8 +235,7 @@ def main():
 
     print('\nCheck:')
     print('  file checks  ', 'ready, run them with ' + python if ready else 'numpy or pillow is missing: run this again with --install')
-    check_apps(home, args.test)
-    print('\nNext: the intake questions. In Claude Code, say "help me set up".')
+    checklist(home, ready, check_apps(home, args.test))
 
 
 if __name__ == '__main__':

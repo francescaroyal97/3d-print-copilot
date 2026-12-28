@@ -13,6 +13,12 @@ From real prints on a P2S, mostly in PLA. Your own go in `private/LESSONS.md`.
 | Pocket otter, 4th | 2.8 mm touch points held both paws. Layer lines showed across the face, and the brim stuck to the feet | Same thin layers over the whole face. Fine lines stop before the touch point |
 | Pocket otter, 5th, before printing | Jagged toes that the color pictures hid. A reshaped paw had fused to its support, and preflight said OK | Look at plain gray close-ups of every side, and measure the supports again after any shape change |
 | Same | A rebuild quietly went back to an old, smaller touch point | Write a proven size into the design itself, and compare with the last good print before sending |
+| Pocket otter, 5th | Success: both paws held, face, arms and toes clean. A 0.2 mm brim gap still left a thin rim around the feet | Give small feet a 0.4 mm slanted bottom edge so leftover brim hides (not proven yet) |
+| Same | The chin was cut as one flat slant to avoid supports, and it looked awkward from below | Curve it: gentler at the bottom, steeper higher up, and rounded sideways. Look at faces from below too |
+| Same | Fine hairs at the chin and armpits | Dry the spool before changing any settings |
+| Same | No photo with the stands on, and timelapse was off | Ask for a photo on the stands before they come off, or offer timelapse in the brief |
+| Color otter, timed only | One 3-color otter 4 h 29 min, four on one plate 6 h 34 min, same 100 or so swaps | Swaps are per layer, not per piece: print color pieces together, and don't use very thin layers where colors change |
+| Same | Three colors with thin layers failed to slice until the waste tower was moved in from the back edge | Place the waste tower with room to grow |
 | Small panels | Loaded the wrong color, and it ran to layer 13 | Wrong color: pause first, then talk |
 | Same | Lying on its back, the hidden layers print first | A color swap before the first visible layer can still save it |
 | Two-color panels | Studio picked red for white although the colors matched | Studio matches the filament name first, color last. Check every slot in the Send window |

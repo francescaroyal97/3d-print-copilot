@@ -1,5 +1,7 @@
 # Which tool for which design
 
+`design_with` in `private/software.json` says which tools they chose during setup. Start from those. If another one fits the idea better, say why and offer to add it (`setup.py --design-with`).
+
 ## Start here
 | They want | Use | Why |
 |---|---|---|
